@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-obsidian: #050a08;
+  --color-obsidian-elevado: #0a140f;
+  --color-verde: #0a7a42;
+  --color-verde-medio: #119956;
+  --color-verde-escuro: #065c30;
+  --color-verde-brilho: #24d17c;
+  --color-verde-suave: #0f261b;
+  --color-verde-claro: rgba(36, 209, 124, 0.12);
+  --color-ink: #f2f7f4;
+  --color-muted: #a6b9ad;
+  --color-linha: rgba(255, 255, 255, 0.1);
+  --color-linha-verde: rgba(36, 209, 124, 0.36);
+  --color-bg: #050a08;
+  --color-negativo: #ff7b72;
+  --font-display: "Sora", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-obsidian);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-obsidian);
+    color: var(--color-ink);
+    line-height: 1.6;
+    font-size: 1rem;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Cinematic slow-moving ambient light */
+@keyframes ambient-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(38px, -28px, 0) scale(1.08);
+    opacity: 0.58;
+  }
+}
+
+@keyframes ambient-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(-42px, 32px, 0) scale(0.96);
+    opacity: 0.44;
+  }
+}
+
+/* Sequenced hero entrance */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ambient-orb-a {
+  animation: ambient-drift-a 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-orb-b {
+  animation: ambient-drift-b 21s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: hero-enter 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-delay-1 {
+  animation-delay: 40ms;
+}
+.hero-delay-2 {
+  animation-delay: 120ms;
+}
+.hero-delay-3 {
+  animation-delay: 200ms;
+}
+.hero-delay-4 {
+  animation-delay: 280ms;
+}
+.hero-delay-5 {
+  animation-delay: 360ms;
+}
+.hero-delay-6 {
+  animation-delay: 440ms;
+}
+
+/* Subtle glossy light sweep on primary buttons */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 75%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn-shimmer:hover::after,
+.btn-shimmer:focus-visible::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+/* Glass surface utility */
+.glass-panel {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 20px 50px rgba(0, 0, 0, 0.42);
+}
+
+.glass-panel:hover {
+  border-color: rgba(36, 209, 124, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 60px rgba(0, 0, 0, 0.5),
+    0 0 36px rgba(10, 122, 66, 0.16);
+}
+
+/* Reduce heavy blur/motion on small mobile screens */
+@media (max-width: 767px) {
+  .ambient-orb-a,
+  .ambient-orb-b {
+    animation: none;
+    will-change: auto;
+  }
+
+  .glass-panel {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 14px 30px rgba(0, 0, 0, 0.34);
+  }
+}
+
+/* Full respect for prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ambient-orb-a,
+  .ambient-orb-b {
+    animation: none;
+    will-change: auto;
+  }
+
+  .hero-stagger {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+
+  .btn-shimmer::after {
+    display: none;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

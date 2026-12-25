@@ -1,0 +1,6 @@
+{
+  "name": "Meu Caixa Simples",
+  "description": "Registre vendas, despesas e Pix em segundos. Saiba quanto está lucrando todos os dias, direto do celular. 7 dias grátis, sem cartão de crédito. Depois, R$ 29,90/mês.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
